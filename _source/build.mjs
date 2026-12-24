@@ -26,7 +26,7 @@ function script(path) {
   return '<script>\n' + read(path).replace(/<\/script/gi,'<\\/script') + '\n</script>'
 }
 for (const page of ['index.html','resume.html']) {
-  const scripts = page==='index.html' ? ['projects.js','app.js','knot.js'] : ['app.js']
+  const scripts = page==='index.html' ? ['projects.js','app.js'] : ['app.js']
   const html = read('_source/'+page)
     .replace('<head>', '<head>\n<!-- Edit _source/' + page + ' then run node _source/build.mjs -->')
     .replace('<meta charset="utf-8">','<meta charset="utf-8">\n'+secure+'\n')
