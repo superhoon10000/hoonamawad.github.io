@@ -32,11 +32,11 @@ if($('.copy'))$('.copy').onclick=async()=>{try{await navigator.clipboard.writeTe
 if($('#featured') && typeof projects !== 'undefined' && typeof covers !== 'undefined'){
 const dialog=$('dialog'),filters=['All','Web','Graphics','AI','Games','Systems']
 let filter='All',expanded=false
-const previews={buddy:'compact/dashboard.webp',rays:'compact/raytrace.webp'}
+const previews=Object.fromEntries(Array.from(document.querySelectorAll('#featured .card'), card=>[card.dataset.id,card.querySelector('img')?.getAttribute('src')]))
 const cover=p=>{
  const [src,alt]=covers[p.id]||[]
  if(!src)return ''
- const preview=previews[p.id]
+ const preview=previews[p.id] === src ? null : previews[p.id]
  return '<div class="art '+p.id+'"><img decoding="async" src="'+(preview||src)+'"'+(preview?' data-original="'+src+'"':'')+' alt="'+alt+'"></div>'
 }
 const card=p=>'<button class="card" data-id="'+p.id+'">'+cover(p)+'<span class="caption"><strong>'+p.title+'</strong><span class="summary">'+p.summary+'</span><span class="stack">'+p.tools+'</span></span></button>'

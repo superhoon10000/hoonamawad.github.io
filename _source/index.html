@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoonam Awad — Software Engineer</title>
+<meta name="description" content="Hoonam Awad is a CSUF computer science graduate based in Irvine, California. Explore his work in full-stack development, graphics, and AI.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2"><link rel="preload" href="compact/Inter_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="projects.js"></script><script defer src="app.js?v=2"></script>
+</head><body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" aria-label="Hoonam Awad, Software Engineer — Home" href="#home"><strong>Hoonam Awad</strong><span>Software Engineer</span></a>
+<nav id="menu"><a href="#projects">Projects</a><a href="#about">About</a><a href="resume.html">Résumé</a></nav>
+<a class="btn dark" href="#contact"><span data-icon="mail"></span>Get in touch</a>
+<button id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span data-icon="menu"></span></button></div></header>
+<main id="main">
+<section class="wrap hero">
+<div class="intro"><div class="eyebrow">Software Engineer</div>
+<h1>Hoonam Awad<span>.</span></h1>
+<p>I’m a CSUF computer science graduate based in Irvine, California. I build full-stack applications, graphics tools, and games.</p>
+<div class="actions"><a class="btn primary" href="#projects"><span data-icon="grid"></span>View projects</a>
+<div class="social"><a href="https://github.com/superhoon10000" aria-label="GitHub" title="GitHub"><span data-icon="github"></span></a><a href="https://www.linkedin.com/in/hoonam-awad/" aria-label="LinkedIn" title="LinkedIn"><span data-icon="linkedin"></span></a><a href="mailto:hoonamg@yahoo.com" aria-label="Email Hoonam" title="Email"><span data-icon="mail"></span></a></div>
+</div></div>
+<div class="visual"><div class="field"></div><img id="knot-poster" src="compact/trefoil.avif" alt="" width="760" height="632" fetchpriority="high"><canvas id="knot" tabindex="0" role="img" aria-label="Interactive 3D trefoil knot. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
+<div class="drag"><span data-icon="hand"></span>Drag to rotate</div></div></section>
+<section class="wrap projectSection" id="projects"><div class="projectHead"><h2>Projects</h2><div class="filters" role="group" aria-label="Filter projects"></div></div>
+<div id="featured"><button class="card" data-id="buddy"><div class="art buddy"><img decoding="async" src="compact/dashboard.webp" data-original="interview/dashboard.webp" alt="Interview Buddy dashboard with three practice modes"></div><span class="caption"><strong>Interview Buddy</strong><span class="summary">A technical interview practice platform with AI feedback and skill-based rankings.</span><span class="stack">React, Node.js, Firestore, GitHub Actions</span></span></button>
+<button class="card" data-id="rays"><div class="art rays"><img decoding="async" src="compact/raytrace.webp" data-original="raytrace.png" alt="A lidded pot and the reflection of a skull in a mirror"></div><span class="caption"><strong>C++ Ray Tracer</strong><span class="summary">A recursive renderer with reflections, refraction, and a 476.85× speedup on the scene shown.</span><span class="stack">C++, GLM, BVH</span></span></button>
+<button class="card" data-id="chess"><div class="art chess"><img decoding="async" src="b_knight.png" alt="Black knight sprite from the Pygame chess engine"></div><span class="caption"><strong>Python Chess Engine</strong><span class="summary">A playable chess game with an AI opponent powered by minimax and alpha-beta pruning.</span><span class="stack">Python, Pygame, Minimax</span></span></button></div><div id="archive"></div><button hidden id="more" class="btn outline" aria-expanded="false" aria-controls="archive">Show all projects</button>
+<p id="status" class="sr" aria-live="polite"></p></section>
+<section class="wrap split" id="about" aria-labelledby="about-heading">
+<h2 id="about-heading">About me</h2>
+<figure class="portrait"><img src="compact/portrait.avif" data-original="hoonam-awad.jpg" width="768" height="1024" alt="Hoonam Awad smiling in front of a city skyline" decoding="async"></figure>
+<div class="bio">
+<p>I earned my B.S. in Computer Science at California State University, Fullerton. I’m now looking to enroll in a master’s program in computer science.</p>
+<p>For my senior capstone, Interview Buddy, I built the question selection and AI feedback features that guide users through a practice interview.</p>
+<p>I like problems where a small change in how you search makes a visible difference. In my ray tracer that meant skipping geometry a ray couldn’t hit. In my chess engine it meant looking at likely captures first.</p>
+<a href="resume.html" class="btn outline"><span data-icon="file"></span>View full résumé</a></div></section>
+</main>
+<footer id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">Contact</div><h2>Get in touch<span>.</span></h2><p>I’m looking for software engineering opportunities.</p></div>
+<div class="end"><a href="mailto:hoonamg@yahoo.com">hoonamg@yahoo.com</a><button class="copy" aria-label="Copy email address" title="Copy email address"><span data-icon="copy"></span></button><span id="copied" role="status"></span></div></div>
+<div class="base"><span>© 2026 Hoonam Awad</span><a href="https://github.com/superhoon10000">GitHub</a><a href="https://www.linkedin.com/in/hoonam-awad/">LinkedIn</a><a href="#home">Back to top</a></div></div></footer>
+<dialog aria-labelledby="projectName"><div class="dialogInner"><button class="close" aria-label="Close project"><span data-icon="close"></span></button><div id="detail"></div></div></dialog>
+<script async src="knot.js?v=2"></script></body></html>
