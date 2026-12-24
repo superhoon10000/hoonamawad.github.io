@@ -1,6 +1,6 @@
-@font-face{font-family:Inter;src:url(Inter_400Regular.ttf);font-display:swap}
-@font-face{font-family:Inter;src:url(Inter_700Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:DM;src:url(DMMono_400Regular.ttf);font-display:swap}
+@font-face{font-family:Inter;src:url(compact/Inter_400Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(compact/Inter_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(compact/DMMono_400Regular.woff2) format("woff2");font-display:swap}
 :root{--blue:#234ff1;--ink:#11141b;--gray:#515968;--line:#e1e5ec;--paper:#fcfdff;scroll-behavior:smooth;scroll-padding-top:22px}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:#fff;font:1rem/1.6 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -41,7 +41,10 @@ h1{font-size:clamp(3rem,6.64vw,5.86rem);letter-spacing:-.068em;white-space:nowra
 .social a{color:#303742}.social a:hover{color:var(--blue);transform:translateY(-2px)}
 .visual{display:grid;position:relative;justify-items:center;align-items:center;height:clamp(368px,32vw,458px);margin-left:3%}
 .field{position:absolute;inset:-1% -4%;background:radial-gradient(#c6cedd .87px,transparent 1.15px) center/19px 19px;mask-image:radial-gradient(ellipse 70% 70%,#000 50%,transparent 99%);pointer-events:none}
-#knot{width:100%;height:100%;position:absolute;top:-3%;cursor:grab;touch-action:none}
+#knot,#knot-poster{width:100%;height:100%;position:absolute;top:-3%;object-fit:contain}
+#knot-poster{pointer-events:none}
+#knot{cursor:grab;touch-action:pan-y}
+
 #knot:active{cursor:grabbing}
 .drag{position:absolute;bottom:-17px;color:#626d80;gap:8px;font:.81rem DM,monospace;letter-spacing:-.025em;pointer-events:none;padding:4px 9px;background:#ffffffd9}
 .drag svg{height:17px;width:17px}
@@ -90,7 +93,7 @@ footer h2{margin:12px 0 15px;font-size:clamp(2.4rem,4vw,4rem)}
 .base{gap:28px;border-top:1px solid #dce0ea;padding:25px 0;font-size:.9rem;color:var(--gray)}
 .base span{margin-right:auto}
 dialog{color:inherit;padding:0;border:0;box-shadow:0 24px 100px #0a204844;width:min(94vw,720px);max-height:90dvh;border-radius:20px;overscroll-behavior:contain}
-dialog::backdrop{background:#0a132875;backdrop-filter:blur(6px)}
+dialog::backdrop{background:#0a132875;}
 .dialogInner{padding:clamp(24px,4vw,52px);position:relative}
 .close{float:right;top:14px;position:sticky;z-index:2;background:#f1f4fb;border-radius:50%;padding:10px;margin:-10px -10px 0 8px}
 dialog h2{margin:15px 0}dialog h3{font-size:1.3rem;letter-spacing:-.035em;margin:1.55em 0 .5em}
@@ -160,7 +163,7 @@ dialog.wide{width:min(94vw,960px)}
 .fullSize{color:var(--blue);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .screens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .screens button{border:2px solid transparent;border-radius:9px;padding:3px;font-size:.86rem;letter-spacing:-.02em}
-.screens button img{border-radius:5px;margin-bottom:4px}
+.screens .thumb{display:block;width:100%;aspect-ratio:232/112;border-radius:5px;margin-bottom:4px;background:url(compact/strip.webp) no-repeat var(--offset) center/600% 100%}
 .screens button:hover{background:#eff3ff}
 .screens button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:#eff3ff}
 .benchmark{margin-top:19px;padding:18px 20px;border-radius:10px;background:#f3f6fd}

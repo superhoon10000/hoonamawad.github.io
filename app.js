@@ -1,3 +1,14 @@
+// Use the original if a small preview is missing or unsupported.
+function recoverImage(img){
+ if(img.tagName!=='IMG'||!img.dataset.original)return
+ const url=img.dataset.original
+ delete img.dataset.original
+ img.src=url
+}
+document.addEventListener('error',e=>recoverImage(e.target),true)
+document.querySelectorAll('img[data-original]').forEach(img=>{
+ if(img.complete&&!img.naturalWidth)recoverImage(img)
+})
 const icons={
  mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/>',
@@ -18,10 +29,16 @@ $('#menu').onclick=()=>menu(false)
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('header'))&&$('#menu').classList.contains('open'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#menu').classList.contains('open')){menu(false);$('#menuBtn').focus()}})
 if($('.copy'))$('.copy').onclick=async()=>{try{await navigator.clipboard.writeText('hoonamg@yahoo.com');$('#copied').textContent='Email copied'}catch{let range=document.createRange();range.selectNodeContents($('.end a'));getSelection().removeAllRanges();getSelection().addRange(range);$('#copied').textContent='Email selected for copying'}setTimeout(()=>$('#copied').textContent='',3000)}
-if($('#featured')){
+if($('#featured') && typeof projects !== 'undefined' && typeof covers !== 'undefined'){
 const dialog=$('dialog'),filters=['All','Web','Graphics','AI','Games','Systems']
 let filter='All',expanded=false
-const cover=p=>covers[p.id]?.length?'<div class="art '+p.id+'"><img src="'+covers[p.id][0]+'" alt="'+covers[p.id][1]+'"></div>':''
+const previews={buddy:'compact/dashboard.webp',rays:'compact/raytrace.webp'}
+const cover=p=>{
+ const [src,alt]=covers[p.id]||[]
+ if(!src)return ''
+ const preview=previews[p.id]
+ return '<div class="art '+p.id+'"><img decoding="async" src="'+(preview||src)+'"'+(preview?' data-original="'+src+'"':'')+' alt="'+alt+'"></div>'
+}
 const card=p=>'<button class="card" data-id="'+p.id+'">'+cover(p)+'<span class="caption"><strong>'+p.title+'</strong><span class="summary">'+p.summary+'</span><span class="stack">'+p.tools+'</span></span></button>'
 const row=p=>'<button class="row" data-id="'+p.id+'">'+cover(p)+'<strong>'+p.title+'</strong><span>'+p.tools+'</span><span class="expand" aria-hidden="true">+</span></button>'
 $('.filters').innerHTML=filters.map(f=>'<button aria-pressed="'+(f===filter)+'">'+f+'</button>').join('')
@@ -29,9 +46,11 @@ function render(){
  const matches=projects.filter(p=>filter==='All'||p.tags.includes(filter))
  const front=matches.filter(p=>covers[p.id]?.length).slice(0,3)
  const rest=matches.filter(p=>!front.includes(p))
- $('#featured').innerHTML=front.map(card).join('')
- $('#archive').innerHTML=rest.map(row).join('')
+ const featured=$('#featured')
+ const same=featured.children.length===front.length && front.every((p,i)=>featured.children[i].dataset.id===p.id && featured.children[i].querySelector('.caption').textContent===p.title+p.summary+p.tools)
+ if(!same)featured.innerHTML=front.map(card).join('')
  $('#archive').hidden=filter==='All'&&!expanded
+ $('#archive').innerHTML=$('#archive').hidden?'':rest.map(row).join('')
  $('#more').hidden=filter!=='All'
  $('#more').textContent=expanded?'Show fewer projects':'View all '+projects.length+' projects'
  $('#more').setAttribute('aria-expanded',expanded)
@@ -49,7 +68,7 @@ const screens = [
 ]
 function galleryMarkup(){
  const thumbs=screens.map(([file,title],i)=>
-  '<button type="button" data-screen="'+i+'" aria-pressed="false"><img alt="" src="interview/'+file+'.webp"><span>'+title+'</span></button>').join('')
+  '<button type="button" data-screen="'+i+'" aria-pressed="false"><span class="thumb" aria-hidden="true" style="--offset:'+(i*20)+'%"></span><span>'+title+'</span></button>').join('')
  return '<figure class="gallery" aria-label="Interview Buddy screenshots"><a class="original" target="_blank" rel="noopener"><img class="screen" alt=""></a><figcaption><span aria-live="polite"></span><a class="fullSize" target="_blank" rel="noopener">Full size</a></figcaption><div class="screens" role="group" aria-label="Select a screenshot">'+thumbs+'</div></figure>'
 }
 function bindGallery(){
@@ -81,7 +100,7 @@ function openProject(p){
  dialog.classList.toggle("wide",p.id==="buddy")
  let media=cover(p)
  if(p.id==='buddy')media=galleryMarkup()
- if(p.id==='editor')media='<video controls playsinline preload="metadata" poster="motion.jpg" src="animation.mp4" aria-label="Silent screen recording of the animated scene"></video>'
+ if(p.id==='editor')media='<video controls playsinline preload="none" poster="motion.jpg" src="animation.mp4" aria-label="Silent screen recording of the animated scene"></video>'
  if(p.id==='rays')media='<div class="compare"><img src="raytrace.png" width="850" height="750" alt="A lidded pot on a red base, with a skull visible in the mirror and shadows across the table"><img src="raycast.png" width="850" height="750" alt="The same pot under direct light, with a flat gray mirror and no cast shadows"><div class="divider"></div><input aria-label="Ray cast percentage" type="range" min="0" max="100" value="50"></div><div class="legend"><span>Ray cast</span><span>Drag to compare</span><span>Ray traced</span></div><section class="benchmark" aria-label="Ray tracing benchmark"><div>850 × 750 pixels · 88,664 triangles</div><dl><div><dt>Brute force</dt><dd>9,441.61 s</dd></div><div><dt>BVH</dt><dd>19.80 s</dd></div><div><dt>Speedup</dt><dd>476.85×</dd></div></dl></section>'
  $('#detail').innerHTML='<div class="meta">'+p.context+'</div><h2 id="projectName">'+p.title+'</h2><p>'+p.summary+'</p><div class="stack">'+p.tools+'</div>'+media+p.details.map(([h,t])=>'<h3>'+h+'</h3><p>'+t+'</p>').join('')+(p.repo?'<a href="https://github.com/superhoon10000/'+p.repo+'" class="btn dark">'+icon("github")+(p.id==='office'?'View pull request':'View repository')+'</a>':'')
  if(p.id==='buddy')bindGallery()
