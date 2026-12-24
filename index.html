@@ -63,8 +63,8 @@ h1{font-size:clamp(3rem,6.64vw,5.86rem);letter-spacing:-.068em;white-space:nowra
 .card{display:flex;flex-direction:column;text-align:left;align-items:stretch}
 .art{width:100%;aspect-ratio:1.59;display:grid;place-items:center;overflow:hidden;position:relative;background:#eff3fa;border-radius:14px}
 .art img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.art.buddy{background:#d5dffb}
-.buddy img{width:91%;height:auto;border-radius:6px;box-shadow:0 10px 19px #0e1f4e36}
+.art.buddy{background:transparent}
+.buddy img{height:auto;border-radius:inherit}
 .rays img{object-position:50% 83%}
 .chess{background:#e6ddca}.chess img,.dragon img{height:74%;width:auto;object-fit:contain}
 .dragon{background:#4682b4}
@@ -193,7 +193,7 @@ dialog.wide{width:min(94vw,960px)}
 </head><body id="home">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" aria-label="Hoonam Awad, Software Engineer — Home" href="#home"><strong>Hoonam Awad</strong><span>Software Engineer</span></a>
-<nav id="menu"><a href="#projects">Projects</a><a href="#about">About</a><a href="resume.html">Résumé</a></nav>
+<nav id="menu"><a href="#projects">Projects</a><a href="#about">About</a><a href="resume.html">Resume</a></nav>
 <a class="btn dark" href="#contact"><span data-icon="mail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></span>Get in touch</a>
 <button id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span data-icon="menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span></button></div></header>
 <main id="main">
@@ -217,7 +217,7 @@ dialog.wide{width:min(94vw,960px)}
 <p>I earned my B.S. in Computer Science at California State University, Fullerton. I’m now looking to enroll in a master’s program in computer science.</p>
 <p>For my senior capstone, Interview Buddy, I built the question selection and AI feedback features that guide users through a practice interview.</p>
 <p>I like problems where a small change in how you search makes a visible difference. In my ray tracer that meant skipping geometry a ray couldn’t hit. In my chess engine it meant looking at likely captures first.</p>
-<a href="resume.html" class="btn outline"><span data-icon="file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h6"/></svg></span>View full résumé</a></div></section>
+<a href="resume.html" class="btn outline"><span data-icon="file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8M8 17h6"/></svg></span>View full resume</a></div></section>
 </main>
 <footer id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">Contact</div><h2>Get in touch<span>.</span></h2><p>I’m looking for software engineering opportunities.</p></div>
 <div class="end"><a href="mailto:hoonamg@yahoo.com">hoonamg@yahoo.com</a><button class="copy" aria-label="Copy email address" title="Copy email address"><span data-icon="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"/></svg></span></button><span id="copied" role="status"></span></div></div>
