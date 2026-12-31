@@ -52,7 +52,7 @@ h1{font-size:clamp(3rem,6.64vw,5.86rem);letter-spacing:-.068em;white-space:nowra
 .art.buddy{background:transparent}
 .buddy img{height:auto;border-radius:inherit}
 .rays img{object-position:50% 83%}
-.chess{background:#e6ddca}.chess img,.dragon img{height:74%;width:auto;object-fit:contain}
+.dragon img{height:74%;width:auto;object-fit:contain}
 .dragon{background:#4682b4}
 .card:hover img{transform:scale(1.035)}
 .caption{display:grid;gap:10px;margin-top:21px}
@@ -172,4 +172,33 @@ dialog.wide{width:min(94vw,960px)}
  .benchmark dl{display:block}
  .benchmark dl div{display:flex;align-items:center;justify-content:space-between}
  .benchmark dd{font-size:1.02rem}
+}
+
+.art.chess,.art.grid{background:transparent}
+.art.chess img,.art.grid img{object-fit:contain}
+.art.chess img{width:auto;max-width:100%;border-radius:7px;outline:1px solid var(--line);outline-offset:-1px}
+.art.grid img{object-position:center}
+.playback{text-align:center}
+.playback video,.playback img{background:#15171c;object-fit:contain;max-width:min(100%,50dvh);height:auto;margin:auto;outline:1px solid var(--line)}
+.playback [hidden]{display:none}
+.choices{display:flex;justify-content:center;gap:6px;margin:16px auto 10px;flex-wrap:wrap}
+.choices button{border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:.91rem}
+.choices button:hover{border-color:var(--blue)}
+.choices [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.mediaLink{display:inline-block;margin-top:6px;text-decoration:underline;text-underline-offset:3px;color:var(--blue);font-size:.91rem}
+.gridPlot img{max-width:425px;margin:auto}
+.digits{height:auto}
+.measure{width:100%;margin:24px 0 8px;font-size:.95rem;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.measure caption{text-align:left;font-weight:700;letter-spacing:-.02em;margin:0 0 12px}
+.measure th,.measure td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.measure thead{background:#f2f5fa}
+.measure tbody th{font-weight:400}
+.measure tr>:not(:first-child){text-align:right}
+.measure td:last-child{color:#1c43b5}
+@media(max-width:600px){
+ .measure{font-size:.84rem}
+ .measure th,.measure td{padding:9px 5px}
+ .choices{gap:4px}
+ .choices button{font-size:.8rem;padding:10px 6px}
+ .row>span:not(.expand){overflow-wrap:anywhere}
 }

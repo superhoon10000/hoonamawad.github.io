@@ -95,20 +95,74 @@ function bindGallery(){
  })
  select(0)
 }
+function results(caption, headings, rows) {
+ const body=rows.map(([label,...cells])=>'<tr><th scope="row">'+label+'</th>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')
+ return '<table class="measure"><caption>'+caption+'</caption><thead><tr>'+headings.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'
+}
+function projectEvidence(id) {
+ switch (id) {
+ case 'chess':
+  return `<figure class="playback">
+   <video controls playsinline preload="none" width="748" height="778" poster="media/chess.webp" src="media/chess.mp4" aria-label="Silent chess game, from opening to checkmate"></video>
+   <img hidden width="748" height="778" alt="">
+   <div class="choices" role="group" aria-label="Game footage and screenshots">
+    <button aria-pressed="true">Video · 1:29</button><button aria-pressed="false">Legal moves</button><button aria-pressed="false">Checkmate</button>
+   </div>
+   <figcaption aria-live="polite">White plays against the engine and wins by checkmate.</figcaption>
+   <a class="mediaLink" href="media/chess.mp4" target="_blank" rel="noopener">Open video</a>
+  </figure>`
+ case 'grid':
+  return '<figure class="gridPlot"><a href="media/gridworld.webp" target="_blank" rel="noopener"><img src="media/gridworld.webp" alt="The route goes up three squares and right three to reach the bonus."></a><figcaption>Six steps to the bonus goal with no movement noise.</figcaption></figure>'+
+   results('Expected return from the same start · discount 0.95',['Slip chance','Start value','Target'],[['0%','7.08','Bonus'],['20%','5.10','Near'],['50%','1.24','Near']])
+ case 'vision':
+  return '<figure><img src="media/digits.webp" width="1680" height="235" class="digits" alt="My handwritten 3, 4, 7 and 8 on unevenly lit paper"><figcaption>My four handwritten test images, in prediction order.</figcaption></figure>'+
+   results('Digit recognition on held-out MNIST images',['Model','Correct','Accuracy'],[['Baseline','9,875','98.75%'],['Deeper CNN','9,947','99.47%']])
+ case 'nlp':
+  return results('AG News · 200 held-out articles',['Method','Correct','Accuracy'],[['TF-IDF + MLP','177','88.5%'],['Zero-shot LLM','171','85.5%']])
+ case 'network':
+  return results('Router settings in the simulation',['Event','Interval'],[['Retry a pending request','1.2 s'],['Primary heartbeat timeout','3 s'],['Stable recovery before switchback','4 s']])
+ case 'bench':
+  return results('Recorded CPU time · file I/O excluded',['Sort','100,000 items','1 million items'],[['Heap','0.024 s','0.264 s'],['Quick','0.034 s','0.395 s'],['Merge','0.040 s','0.510 s'],['Insertion','7.947 s','793.407 s'],['Bubble','28.062 s','2,948.814 s']])
+ case 'voice':
+  return results('Syllabus question checks',['Topic','Result'],[['Office hours','Included the appointment option'],['Grade weights','Missed one participation rule'],['Final exam','Correctly reported no exam']])
+ default: return ''
+ }
+}
+function bindChess() {
+ const el=$('.playback'), video=el.querySelector('video'), image=el.querySelector('img'), link=el.querySelector('a')
+ const shots=[
+  ['chess.mp4','White plays against the engine and wins by checkmate.'],
+  ['legal.webp','The cyan squares show legal moves for the white queen.'],
+  ['mate.webp','White wins. The engine displays its search statistics above the board.']
+ ]
+ const buttons=Array.from(el.querySelectorAll('button'))
+ buttons.forEach((button,i)=>button.onclick=()=>{
+  const [file,caption]=shots[i]
+  if(i){video.pause();image.src='media/'+file;image.alt=caption}
+  video.hidden=i!==0
+  image.hidden=i===0
+  link.href='media/'+file
+  link.textContent=i?'Open screenshot':'Open video'
+  el.querySelector('figcaption').textContent=caption
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ })
+}
+
 function openProject(p){
  dialog.classList.toggle("wide",p.id==="buddy")
- let media=cover(p)
+ let media=projectEvidence(p.id)||cover(p)
  if(p.id==='buddy')media=galleryMarkup()
  if(p.id==='editor')media='<video controls playsinline preload="none" poster="motion.jpg" src="animation.mp4" aria-label="Silent screen recording of the animated scene"></video>'
  if(p.id==='rays')media='<div class="compare"><img src="raytrace.png" width="850" height="750" alt="A lidded pot on a red base, with a skull visible in the mirror and shadows across the table"><img src="raycast.png" width="850" height="750" alt="The same pot under direct light, with a flat gray mirror and no cast shadows"><div class="divider"></div><input aria-label="Ray cast percentage" type="range" min="0" max="100" value="50"></div><div class="legend"><span>Ray cast</span><span>Drag to compare</span><span>Ray traced</span></div><section class="benchmark" aria-label="Ray tracing benchmark"><div>850 × 750 pixels · 88,664 triangles</div><dl><div><dt>Brute force</dt><dd>9,441.61 s</dd></div><div><dt>BVH</dt><dd>19.80 s</dd></div><div><dt>Speedup</dt><dd>476.85×</dd></div></dl></section>'
  $('#detail').innerHTML='<div class="meta">'+p.context+'</div><h2 id="projectName">'+p.title+'</h2><p>'+p.summary+'</p><div class="stack">'+p.tools+'</div>'+media+p.details.map(([h,t])=>'<h3>'+h+'</h3><p>'+t+'</p>').join('')+(p.repo?'<a href="https://github.com/superhoon10000/'+p.repo+'" class="btn dark">'+icon("github")+(p.id==='office'?'View pull request':'View repository')+'</a>':'')
  if(p.id==='buddy')bindGallery()
+ if(p.id==='chess')bindChess()
  if($('.compare'))$('.compare input').oninput=e=>$('.compare').style.setProperty('--split',e.target.value+'%')
  dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden'
 }
 $('.projectSection').addEventListener('click',e=>{let id=e.target.closest('[data-id]')?.dataset.id;if(id)openProject(projects.find(p=>p.id===id))})
 $('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-dialog.onclose=()=>{document.body.style.overflow='';$('#detail').replaceChildren()}
+dialog.onclose=()=>{$('#detail video')?.pause();document.body.style.overflow='';$('#detail').replaceChildren()}
 render()
 }
